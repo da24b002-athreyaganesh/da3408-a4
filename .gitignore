@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Generated test data (re-create with: python scripts/make_test_data.py)
+sample_data/
+
+# Streamlit secrets (none are used, but never commit them)
+.streamlit/secrets.toml
+
+# Raw screen recordings and terminal logs are large; commit a trimmed copy on purpose if needed
+*.webm
+terminal-logs/
+
+docs/dashboard_demo.mp4
+grafana/PANEL_SPEC.md

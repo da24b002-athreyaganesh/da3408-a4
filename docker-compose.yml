@@ -1,0 +1,63 @@
+# Monitoring stack: Prometheus + node_exporter + Grafana.
+#
+# The Streamlit app itself runs directly on the host (in a Python venv).
+# All three containers use host networking, so they reach the app's /metrics
+# on localhost:8000 without extra Docker networking. Each service binds to
+# 127.0.0.1 only, so nothing is exposed to other machines on your Wi-Fi.
+#
+#   docker compose up -d      start (first run pulls ~400 MB of images)
+#   docker compose ps         status
+#   docker compose logs -f    follow logs
+#   docker compose down       stop (data volumes are kept; add -v to wipe them)
+
+name: da3408-a4
+
+services:
+  prometheus:
+    image: prom/prometheus:v3.15.0
+    container_name: a4-prometheus
+    network_mode: host
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=15d
+      - --web.listen-address=127.0.0.1:9090
+      - --web.enable-lifecycle   # enables: curl -X POST localhost:9090/-/reload
+    volumes:
+      - ./prometheus:/etc/prometheus:ro
+      - prometheus-data:/prometheus
+    restart: unless-stopped
+
+  node-exporter:
+    image: prom/node-exporter:v1.12.1
+    container_name: a4-node-exporter
+    network_mode: host   # see the host's real network interfaces
+    pid: host            # see the host's processes, not the container's
+    command:
+      - --path.rootfs=/host
+      - --web.listen-address=127.0.0.1:9100
+    volumes:
+      - /:/host:ro,rslave   # read-only view of the host filesystem for disk metrics
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:12.4.13
+    container_name: a4-grafana
+    network_mode: host
+    environment:
+      GF_SERVER_HTTP_ADDR: 127.0.0.1
+      GF_SERVER_HTTP_PORT: "3000"
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin   # Grafana asks you to change it on first login
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
+volumes:
+  prometheus-data:
+  grafana-data:

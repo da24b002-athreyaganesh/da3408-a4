@@ -1,0 +1,14 @@
+# Grafana loads this at startup, so the Prometheus data source exists without any clicking.
+apiVersion: 1
+
+datasources:
+  - name: Prometheus
+    uid: prometheus
+    type: prometheus
+    access: proxy
+    url: http://localhost:9090
+    isDefault: true
+    editable: true
+    jsonData:
+      timeInterval: 5s   # = Prometheus scrape_interval; Grafana never queries finer than this
+      httpMethod: POST

@@ -1,0 +1,10 @@
+# CPU-only PyTorch wheels: the "+cpu" builds only exist on this index, so pip
+# cannot accidentally pull the multi-GB CUDA build from PyPI.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.14.1+cpu
+torchvision==0.29.1+cpu   # BLIP's default image processor in transformers 5 uses torchvision
+
+transformers==5.20.1
+streamlit==1.66.0
+prometheus-client==0.26.0
+pillow>=11,<13            # streamlit 1.66 requires pillow<13

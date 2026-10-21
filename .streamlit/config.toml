@@ -1,0 +1,8 @@
+[server]
+port = 8501
+headless = true            # don't ask for an e-mail or auto-open a browser on start
+fileWatcherType = "none"   # no hot reload: restart Streamlit after editing code
+maxUploadSize = 200        # MB, applies to both images and ZIP files
+
+[browser]
+gatherUsageStats = false
