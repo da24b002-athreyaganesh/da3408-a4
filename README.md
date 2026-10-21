@@ -1,9 +1,9 @@
 # DA3408 A4: Observability for a CPU-only image-captioning app
 
-
 ## Dashboard Video Link
-[Watch the dashboard video](https://drive.google.com/file/d/1r6fJFGc4HrkxJjdVhn7PgYBGHbNTJmXl/view?usp=sharing)
+[https://drive.google.com/file/d/1r6fJFGc4HrkxJjdVhn7PgYBGHbNTJmXl/view?usp=sharing](https://drive.google.com/file/d/1r6fJFGc4HrkxJjdVhn7PgYBGHbNTJmXl/view?usp=sharing)
 
+## Introduction
 
 A Streamlit app that captions images with **BLIP (Salesforce/blip-image-captioning-base) on CPU**, in
 **Single** (one image) and **Bulk** (ZIP of images) modes. It is instrumented with `prometheus_client`
